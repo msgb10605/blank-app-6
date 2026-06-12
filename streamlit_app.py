@@ -1,6 +1,38 @@
+import random
 import streamlit as st
 
-st.title("🎈 My new app")
-st.write(
-    "Let's start building! For help and inspiration, head over to [docs.streamlit.io](https://docs.streamlit.io/)."
+# 1. 데이터 정의
+상의리스트 = ['흰색 티셔츠', '검은색 블라우스', '파란색 셔츠']
+하의리스트 = ['청바지', '베이지색 바지', '검은색 치마']
+
+# 웹 페이지 제목 설정
+st.title("👕 오늘의 추천 코디 매칭 시스템")
+st.write("원하는 상의를 선택하면, 어울리는 하의를 랜덤으로 추천해 드립니다!")
+
+st.divider()  # 화면 분할 선
+
+# 2. 스트림릿 위젯을 이용한 입력값 받기
+선택한상의 = st.selectbox(
+	"상의를 선택하세요:",
+	상의리스트,
+	index=0
 )
+
+# 3. 코디 추천 버튼
+if st.button("👗 랜덤 코디 추천받기"):
+	# 하의 랜덤 선택 핵심 로직 유지
+	랜덤하의 = random.choice(하의리스트)
+    
+	# 4. 결과를 웹 화면에 깔끔하게 출력
+	st.subheader("🎉 추천 결과")
+    
+	# 두 개의 열(Column)로 나누어 깔끔하게 배치
+	col1, col2 = st.columns(2)
+	with col1:
+		st.info(f"**선택한 상의:** {선택한상의}")
+	with col2:
+		st.info(f"**랜덤 매칭 하의:** {랜덤하의}")
+        
+	# 최종 추천 코디 강조 표시
+	st.success(f"💡 **추천 코디:** {선택한상의} + {랜덤하의}")
+
